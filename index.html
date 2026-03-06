@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Express Tire & Auto Service Center | Alabaster's Elite Mechanical Authority</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        :root {
+            --primary: #ff1f1f;
+            --secondary: #0066cc;
+            --bg-dark: #0f0f0f;
+            --card-dark: #1a1a1a;
+            --text-light: #e0e0e0;
+            --accent-gold: #ffc107;
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+        body { 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+            margin: 0; padding: 0; 
+            background-color: var(--bg-dark); 
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        /* High-End Header */
+        header {
+            background: rgba(15, 15, 15, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 20px 0;
+            position: sticky; top: 0; z-index: 1000;
+            border-bottom: 2px solid var(--primary);
+        }
+        .logo-wrap { max-width: 320px; margin: 0 auto; }
+        .logo-img { width: 100%; filter: drop-shadow(0 0 10px rgba(255,31,31,0.3)); }
+
+        /* Animated Hero Section */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.6)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsGMGkkpptQyjw8c0bjT-100DVngMmvFIsrA&s');
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; border-bottom: 10px solid var(--primary);
+        }
+        .hero-content h1 { 
+            font-size: 5rem; font-weight: 900; color: #fff; text-transform: uppercase; margin: 0;
+            animation: fadeInDown 1s; letter-spacing: -2px;
+        }
+        .hero-content p { 
+            font-size: 1.8rem; color: var(--primary); font-weight: 700; 
+            margin-top: 10px; animation: fadeInUp 1.2s;
+        }
+
+        .container { max-width: 1400px; margin: 0 auto; padding: 100px 25px; }
+
+        /* Solid Value Sections */
+        .section { padding: 120px 0; position: relative; }
+        .section-light { background: var(--card-dark); }
+        
+        .flex-grid { display: flex; align-items: center; gap: 80px; flex-wrap: wrap; }
+        .flex-grid.reverse { flex-direction: row-reverse; }
+        .text-box { flex: 1.2; min-width: 450px; }
+        .img-box { flex: 0.8; min-width: 450px; position: relative; }
+        .img-box img { 
+            width: 100%; border-radius: 8px; 
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5); 
+            border-bottom: 8px solid var(--primary);
+        }
+
+        /* Typography & Components */
+        h2 { font-size: 3.5rem; color: #fff; margin-bottom: 30px; line-height: 1; text-transform: uppercase; }
+        h3 { font-size: 2rem; color: var(--primary); margin: 40px 0 20px 0; }
+        p { margin-bottom: 25px; font-size: 1.15rem; color: #bbb; text-align: justify; }
+        
+        .highlight-bar { width: 100px; height: 5px; background: var(--primary); margin-bottom: 30px; }
+
+        .btn-vip {
+            display: inline-block; padding: 22px 60px; background: var(--primary);
+            color: #fff; text-decoration: none; font-weight: 900; text-transform: uppercase;
+            letter-spacing: 2px; border-radius: 50px; box-shadow: 0 10px 30px rgba(255,31,31,0.4);
+            margin-top: 30px; transition: 0.4s;
+        }
+        .btn-vip:hover { transform: translateY(-5px); background: #fff; color: var(--primary); }
+
+        /* Footer & Map Grid */
+        footer { background: #050505; padding: 100px 0 50px; border-top: 5px solid var(--primary); }
+        .footer-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; }
+        .nap-card { background: var(--card-dark); padding: 60px; border-radius: 15px; border: 1px solid var(--glass); }
+        .map-frame { border-radius: 15px; overflow: hidden; border: 2px solid #333; height: 550px; }
+        .map-frame iframe { width: 100% !important; height: 100% !important; border: 0; filter: grayscale(1) invert(0.9); }
+
+        @media (max-width: 1000px) {
+            .hero h1 { font-size: 3rem; }
+            .text-box, .img-box { min-width: 100%; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-wrap">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8nlyLY3_YqBQ7DVJwXmfLl6B3zaxU0ev9UA&s" alt="Express Tire Logo" class="logo-img">
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Advanced Drivetrain Authority</h1>
+        <p>REDEFINING MECHANICAL EXCELLENCE SINCE 1999</p>
+        <a href="tel:2056203488" class="btn-vip">Priority Service: (205) 620-3488</a>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="flex-grid">
+            <div class="text-box">
+                <div class="highlight-bar"></div>
+                <h2>Master-Level Restoration at <strong><a href="https://www.alabasterexpresstire.com/">Express Tire & Auto Service Center</a></strong></h2>
+                <p>Establishing a benchmark for automotive engineering requires more than just mechanical skill; it demands a commitment to technical evolution. <strong><a href="https://www.alabasterexpresstire.com/">Express Tire & Auto Service Center</a></strong>, based in Alabaster (8177 Hwy 119 South, Alabaster, AL 35007), delivers an expert auto repair service built on the honest commitment of a family-owned business, backed by decades of experience since 1999. Our facility is meticulously designed to handle the complex thermodynamic and electrical needs of modern vehicles, providing a sanctuary for those seeking a reliable <strong><a href="https://maps.app.goo.gl/ErQseQxhWD9LJhPp6">Auto repair near me</a></strong>.</p>
+                
+                <p>The internal combustion engine is a marvel of kinetic energy management, but its longevity depends entirely on the precision of its maintenance. For Alabaster residents in search of a master <strong><a href="https://maps.app.goo.gl/ErQseQxhWD9LJhPp6">Mechanic near me</a></strong>, our ASE-certified specialists provide a forensic approach to engine health. We utilize dealer-level telemetry to monitor fuel-trim data, ignition cycles, and thermal efficiency. By identifying infinitesimal discrepancies in your vehicle's digital feedback loop, we prevent catastrophic failures before they occur, ensuring your commute remains uninterrupted.</p>
+            </div>
+            <div class="img-box animate__animated animate__fadeInRight">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsGMGkkpptQyjw8c0bjT-100DVngMmvFIsrA&s" alt="Advanced Diagnostics Alabaster">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-light">
+    <div class="container">
+        <div class="flex-grid reverse">
+            <div class="text-box">
+                <div class="highlight-bar"></div>
+                <h2>Molecular Integrity & Tire Performance</h2>
+                <p>The coefficient of friction between your tires and the Alabama asphalt is the primary determinant of your vehicle’s safety envelope. Our center provides an elite <strong><a href="https://maps.app.goo.gl/ErQseQxhWD9LJhPp6">Tire Service near me</a></strong> that integrates high-speed digital balancing with ultrasonic tread depth analysis. We understand that rubber compounds undergo molecular degradation over time due to UV exposure and thermal cycling. By maintaining optimal inflation pressures and monitoring for uneven wear patterns, we extend the life of your tires and enhance your vehicle’s fuel efficiency through reduced rolling resistance.</p>
+                
+                <p>Tire maintenance is not merely a replacement service; it is a critical component of your vehicle's suspension geometry. When you choose Express Tire & Auto Service Center, you are enlisting the help of technicians who understand how tire choice affects load-bearing capacity and hydroplaning resistance. We guide you through the selection of premium compounds tailored to your specific driving habits, whether you prioritize highway comfort or all-terrain durability. Our 4.8-star reputation is built on this level of hyper-personalized mechanical advice.</p>
+            </div>
+            <div class="img-box animate__animated animate__fadeInLeft">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgW4qg7xa8W_ZGh37hdZ03CkosgE6uFmszzQ&s" alt="Tire Service Expertise">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="flex-grid">
+            <div class="text-box">
+                <div class="highlight-bar"></div>
+                <h2>Hydraulic Precision: Advanced Braking</h2>
+                <p>Your braking system is a hydraulic circuit designed to convert massive amounts of kinetic energy into heat instantly. For drivers requiring a sophisticated <strong><a href="https://maps.app.goo.gl/ErQseQxhWD9LJhPp6">Brake Service near me</a></strong>, our team performs a multi-point audit of your entire stopping assembly. We measure rotor thickness with digital micrometers and analyze the chemical integrity of your brake fluid. Over time, brake fluid absorbs moisture, leading to a "spongy" pedal feel and internal corrosion of the ABS module. We perform full-system flushes to ensure your hydraulic pressure remains absolute, even under extreme load.</p>
+
+                
+                
+                <p>Beyond the pads and rotors, we focus on the electronic supervisors of your braking system. Modern Anti-lock Braking Systems (ABS) and Electronic Stability Control (ESC) systems are vital for maintaining steering control during panic stops. Our diagnostics involve testing wheel speed sensors and logic controllers to ensure your vehicle can navigate slippery conditions without loss of traction. At Express Tire & Auto Service Center, we don't just fix brakes; we engineer stopping confidence for every Alabaster family.</p>
+            </div>
+            <div class="img-box animate__animated animate__fadeInRight">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYoaVmMqP0EVUJv1WFRNgH3_zc6qm2EvZmkg&s" alt="Brake and Alignment Center">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-light">
+    <div class="container">
+        <div style="text-align: center; max-width: 1000px; margin: 0 auto;">
+            <div class="highlight-bar" style="margin: 0 auto 30px;"></div>
+            <h2>Chassis Geometry & Alignment Mastery</h2>
+            <p>A vehicle's alignment is its geometric foundation. For those in need of expert <strong><a href="https://maps.app.goo.gl/ErQseQxhWD9LJhPp6">Wheel Alignments near me</a></strong>, we offer laser-guided calibration that corrects Camber, Caster, and Toe angles to within a fraction of a millimeter. Misalignment causes your tires to "scrub" against the pavement, drastically increasing wear and forcing your engine to work harder. Our 3D alignment technology ensures that all four wheels are parallel and that your steering wheel is perfectly centered, restoring the "as-new" handling characteristics of your vehicle.</p>
+            
+            
+            
+            <p>Chassis health extends to your shocks, struts, and bushings. We examine the interplay between your suspension and steering components to identify worn ball joints or leaking dampers that could compromise your ride quality. By maintaining the geometric alignment of your suspension, we ensure that your vehicle reacts predictably to steering inputs, especially during high-speed maneuvers or evasive actions. Trust our decades of experience to keep your vehicle pointed in the right direction.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="flex-grid">
+            <div class="text-box">
+                <h3>Thermal Fluid Management</h3>
+                <p>Fluids are the lifeblood of your mechanical systems, acting as both lubricants and heat-exchange mediums. Our maintenance protocols focus on the molecular stability of your engine oil, transmission fluid, and coolant. We utilize premium synthetic lubricants that resist shearing and oxidation, even in Alabama's intense summer temperatures. By ensuring your internal components are bathed in clean, high-grade chemistry, we minimize friction and maximize the service life of your drivetrain.</p>
+            </div>
+            <div class="text-box">
+                <h3>Electrical Systems & Battery Health</h3>
+                <p>Modern vehicles are increasingly reliant on their 12-volt electrical systems to power everything from power steering to infotainment and safety sensors. We provide load testing for your battery and alternator, ensuring your charging system can handle the peak demands of winter starts and summer cooling. We also clean and seal battery terminals to prevent the high-resistance corrosion that often leads to "no-start" conditions. Our electrical mastery ensures your vehicle's digital brain never loses power.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="nap-card">
+                <h2>Express Tire & Auto</h2>
+                <div style="margin-top: 40px;">
+                    <p style="color: #fff;"><strong>Location:</strong><br>
+                    <a href="https://maps.app.goo.gl/ErQseQxhWD9LJhPp6" style="color: var(--primary); text-decoration: none;">8177 Hwy 119 South, <br>Alabaster, AL 35007</a></p>
+                    
+                    <p style="color: #fff;"><strong>Service Hotline:</strong><br>
+                    <a href="tel:2056203488" style="color: var(--primary); text-decoration: none;">(205) 620-3488</a></p>
+                    
+                    <p style="color: #fff;"><strong>Web Access:</strong><br>
+                    <a href="https://www.alabasterexpresstire.com/" style="color: var(--primary); text-decoration: none;">www.alabasterexpresstire.com</a></p>
+                    
+                    <p style="color: #fff;"><strong>Operational Hours:</strong><br>
+                    Mon - Fri: 8:00 AM – 5:00 PM<br>
+                    <em>Closed Weekends</em></p>
+                </div>
+            </div>
+            <div class="map-frame">
+                <iframe src="https://www.google.com/maps/d/embed?mid=189hx1b0b634aZhNbBhURS2H75vLsSKs&ehbc=2E312F" width="640" height="480"></iframe>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 80px; opacity: 0.3; font-size: 0.9rem; letter-spacing: 2px;">
+            © 2026 EXPRESS TIRE & AUTO SERVICE CENTER. ALABASTER'S TRUSTED AUTHORITY.
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
